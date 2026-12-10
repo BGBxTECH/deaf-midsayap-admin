@@ -1,0 +1,28 @@
+{
+  "dependencies": {
+    "@supabase/supabase-js": "^2.120.0",
+    "@vitejs/plugin-vue": "^6.0.1",
+    "pinia": "^3.0.3",
+    "typescript": "^7.0.2",
+    "vite": "^7.1.9",
+    "vue": "^3.5.22",
+    "vue-router": "^4.5.1"
+  },
+  "description": "Admin dashboard for the Deaf Association of Midsayap \u2014 officers post news, events and photo galleries. Vue 3 + Vite + TypeScript + Tailwind, Supabase backend with a clearly labelled localStorage demo mode when Supabase is not configured.",
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "tailwindcss": "^4.3.5"
+  },
+  "name": "deaf-midsayap-admin",
+  "private": true,
+  "scripts": {
+    "build": "vite build",
+    "check:live": "node scripts/check-live.mjs",
+    "dev": "vite --port 3000",
+    "preview": "vite preview --port 3000",
+    "smoke": "node scripts/smoke-demo.mjs",
+    "typecheck": "tsc --ignoreConfig --noEmit --strict --skipLibCheck --module esnext --moduleResolution bundler --target es2020 --lib es2020,dom,dom.iterable --types vite/client src/lib/supabase.ts src/lib/demo.ts src/lib/data.ts src/types/index.ts src/stores/auth.ts src/stores/toast.ts src/router/index.ts src/main.ts src/vite-env.d.ts"
+  },
+  "type": "module",
+  "version": "1.0.0"
+}
