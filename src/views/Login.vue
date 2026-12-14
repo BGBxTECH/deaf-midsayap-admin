@@ -134,7 +134,7 @@
         >
           View the public site ↗
         </a>
-        · Developer by Brent Bingil | BGB×TECH 🇵🇭
+        · Developer by Brent Bingil | <span class="glass-nowrap">BGB×TECH 🇵🇭</span>
       </p>
     </div>
   </div>
@@ -510,6 +510,7 @@ async function submit(): Promise<void> {
   text-underline-offset: 2px;
 }
 .glass-foot-link:hover { color: var(--color-gold); }
+.glass-nowrap { white-space: nowrap; }
 
 @media (prefers-reduced-motion: reduce) {
   .orb, .rise { animation: none; }
