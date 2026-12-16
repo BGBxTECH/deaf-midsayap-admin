@@ -134,7 +134,7 @@
         >
           View the public site ↗
         </a>
-        · Developer by Brent Bingil | <span class="glass-nowrap">BGB×TECH 🇵🇭</span>
+        <span class="glass-credit">Developer by Brent Bingil | <span class="glass-nowrap">BGB×TECH 🇵🇭</span></span>
       </p>
     </div>
   </div>
@@ -222,7 +222,7 @@ async function submit(): Promise<void> {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 2.5rem 1rem;
+  padding: 1.75rem 1rem;
   overflow: hidden;
   background:
     radial-gradient(120% 90% at 50% 0%, #0b5132 0%, #073d25 45%, #04150d 100%);
@@ -305,9 +305,10 @@ async function submit(): Promise<void> {
 }
 .glass-title {
   font-family: var(--font-display);
-  font-size: 1.875rem;
+  font-size: clamp(1.32rem, 6vw, 1.875rem);
   font-weight: 700;
   line-height: 1.15;
+  text-wrap: balance;
   color: #fff;
   text-shadow: 0 0 26px rgba(23, 185, 120, 0.55);
 }
@@ -322,7 +323,9 @@ async function submit(): Promise<void> {
 }
 .glass-subtitle {
   margin-top: 0.55rem;
+  padding-inline: 0.75rem;
   font-size: 0.875rem;
+  text-wrap: balance;
   color: rgba(255, 255, 255, 0.78);
 }
 
@@ -510,6 +513,11 @@ async function submit(): Promise<void> {
   text-underline-offset: 2px;
 }
 .glass-foot-link:hover { color: var(--color-gold); }
+.glass-credit {
+  display: block;
+  margin-top: 0.35rem;
+  line-height: 1.6;
+}
 .glass-nowrap { white-space: nowrap; }
 
 @media (prefers-reduced-motion: reduce) {
