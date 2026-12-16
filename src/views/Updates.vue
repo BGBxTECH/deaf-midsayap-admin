@@ -51,7 +51,7 @@
         <li
           v-for="update in filtered"
           :key="update.id"
-          class="flex flex-wrap items-center gap-3 px-5 py-4"
+          class="flex flex-wrap items-center gap-3 px-4 py-4 sm:px-5"
         >
           <img
             v-if="update.cover_photo_url"
@@ -66,20 +66,21 @@
           >
             {{ update.title.charAt(0) }}
           </div>
-          <div class="min-w-0 flex-1">
+          <div class="min-w-0 flex-1 basis-[calc(100%-4.25rem)] sm:basis-auto">
             <RouterLink
               :to="`/updates/${update.id}`"
-              class="font-bold hover:text-primary hover:underline"
+              class="font-bold leading-snug hover:text-primary hover:underline"
             >
               {{ update.title }}
             </RouterLink>
-            <p class="text-sm text-ink-muted">
+            <p class="break-words text-sm text-ink-muted">
               {{ typeLabel(update.type) }}
               <span v-if="update.event_date"> · {{ formatDate(update.event_date) }}</span>
               <span v-if="update.venue"> · {{ update.venue }}</span>
               <span> · {{ photoCounts[update.id] ?? 0 }} photos</span>
             </p>
           </div>
+          <div class="flex flex-wrap items-center gap-2 max-sm:w-full max-sm:pl-[4.25rem]">
           <span
             class="rounded-full px-2.5 py-1 text-xs font-bold"
             :class="
@@ -93,17 +94,18 @@
           <div class="flex gap-2">
             <RouterLink
               :to="`/updates/${update.id}/edit`"
-              class="rounded-lg border border-line px-3 py-1.5 text-sm font-semibold hover:bg-background"
+              class="rounded-lg border border-line px-3 py-2 text-sm font-semibold hover:bg-background sm:py-1.5"
             >
               Edit
             </RouterLink>
             <button
               type="button"
-              class="rounded-lg border border-error/40 px-3 py-1.5 text-sm font-semibold text-error hover:bg-error/10"
+              class="rounded-lg border border-error/40 px-3 py-2 text-sm font-semibold text-error hover:bg-error/10 sm:py-1.5"
               @click="askDelete(update)"
             >
               Delete
             </button>
+          </div>
           </div>
         </li>
       </ul>

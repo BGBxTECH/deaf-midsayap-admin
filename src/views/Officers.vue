@@ -20,7 +20,7 @@
         <li
           v-for="profile in profiles"
           :key="profile.id"
-          class="flex flex-wrap items-center gap-3 px-5 py-4"
+          class="flex flex-wrap items-center gap-3 px-4 py-4 sm:px-5"
         >
           <div
             class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-primary-soft text-base font-bold text-primary"
@@ -28,12 +28,13 @@
           >
             {{ profile.full_name.charAt(0).toUpperCase() }}
           </div>
-          <div class="min-w-0 flex-1">
-            <p class="font-bold">{{ profile.full_name }}</p>
-            <p class="text-sm text-ink-muted">
+          <div class="min-w-0 flex-1 basis-[calc(100%-3.5rem)] sm:basis-auto">
+            <p class="font-bold leading-snug">{{ profile.full_name }}</p>
+            <p class="break-words text-sm text-ink-muted">
               {{ profile.email }} · joined {{ formatDate(profile.created_at) }}
             </p>
           </div>
+          <div class="flex flex-wrap items-center gap-2 max-sm:w-full max-sm:pl-14">
           <span
             class="rounded-full px-2.5 py-1 text-xs font-bold"
             :class="
@@ -49,7 +50,7 @@
             :value="profile.role"
             aria-label="Role"
             :disabled="profile.id === auth.user?.id"
-            class="rounded-lg border border-line bg-background px-2 py-1.5 text-sm font-semibold disabled:opacity-50"
+            class="rounded-lg border border-line bg-background px-2 py-2 text-sm font-semibold disabled:opacity-50 sm:py-1.5"
             @change="onRoleChange(profile, $event)"
           >
             <option value="officer">Officer</option>
@@ -61,7 +62,7 @@
           <button
             v-if="!profile.approved && auth.isAdmin"
             type="button"
-            class="rounded-lg bg-primary px-3 py-1.5 text-sm font-bold text-white hover:bg-primary-dark"
+            class="rounded-lg bg-primary px-3 py-2 text-sm font-bold text-white hover:bg-primary-dark sm:py-1.5"
             @click="setApproved(profile, true)"
           >
             Approve
@@ -69,11 +70,12 @@
           <button
             v-if="profile.approved && profile.id !== auth.user?.id && auth.isAdmin"
             type="button"
-            class="rounded-lg border border-error/40 px-3 py-1.5 text-sm font-semibold text-error hover:bg-error/10"
+            class="rounded-lg border border-error/40 px-3 py-2 text-sm font-semibold text-error hover:bg-error/10 sm:py-1.5"
             @click="setApproved(profile, false)"
           >
             Revoke
           </button>
+          </div>
         </li>
       </ul>
     </div>
