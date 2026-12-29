@@ -16,7 +16,7 @@
   "name": "deaf-midsayap-admin",
   "private": true,
   "scripts": {
-    "build": "vite build",
+    "build": "node scripts/make-icons.mjs && vite build",
     "check:live": "node scripts/check-live.mjs",
     "dev": "vite --port 3000",
     "preview": "vite preview --port 3000",
