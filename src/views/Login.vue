@@ -134,7 +134,7 @@
         >
           View the public site ↗
         </a>
-        <span class="glass-credit">Developer by Brent Bingil | <span class="glass-nowrap">BGB×TECH 🇵🇭</span></span>
+        <span class="glass-credit">© 2026 | Developed by Brent Bingil | <span class="glass-nowrap">BGB×TECH 🇵🇭</span></span>
       </p>
     </div>
   </div>

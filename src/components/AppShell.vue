@@ -107,7 +107,7 @@
       </main>
 
       <footer class="border-t border-line px-6 py-4 text-center text-xs text-ink-muted">
-        Deaf Association of Midsayap — Admin · Developer by Brent Bingil |
+        Deaf Association of Midsayap — Admin · © 2026 | Developed by Brent Bingil |
         BGB×TECH 🇵🇭
       </footer>
     </div>
